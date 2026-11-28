@@ -277,6 +277,21 @@ It is the night before Diwali. The chai stall has a new menu card and 2,000 cust
 | **Canary** | send 40 of 100 customers to the new stall first | a few, only if the new menu is bad | signboard back: instant |
 
 ---
+## 0️⃣ STEP 0: make production 3 Pods (in YOUR repo, once)
+The production chart your pipeline deploys is the copy in **your** repo (`~/chai-stall/chart/chai-stall/`, made in Phase 2), **not** the one in the course folder, so a course update never changes it. Check what you have:
+```bash
+grep replicaCount ~/chai-stall/chart/chai-stall/values-prod.yaml
+```
+`replicaCount: 3`? Skip to Part A. `replicaCount: 2`? Do this **after Part A** (so you can watch it): it edits your repo, and the push starts a build that releases it with the default way, **blue/green**, which makes it your first experiment:
+```bash
+cd ~/chai-stall
+sed -i.bak 's/^replicaCount: 2/replicaCount: 3/' chart/chai-stall/values-prod.yaml && rm chart/chai-stall/values-prod.yaml.bak
+grep replicaCount chart/chai-stall/values-prod.yaml          # must print: replicaCount: 3
+git commit -am "production: 3 replicas" && git push
+```
+Then follow the build in Jenkins (**chai-stall → ci-cd**, the newest build). If it stops at **Approval**, click **Ship it**. (Repos made *after* this guide was updated already have 3.)
+
+---
 ## 🅰️ PART A: See what exists (do this BEFORE every experiment)
 Open the doors first if you have not: `./cicd-observability/scripts/forward.sh start`. (Browser lab: expose ports **8081** Jenkins and **8090** the app.)
 
@@ -292,7 +307,7 @@ chai-blue-5987768b99-d4tnq   1/1  Running  chai-blue-f798c7db9-bwfhn     1/1  Ru
 chai-blue-5987768b99-sq67h   1/1  Running  chai-green-7bd9c65c57-whl89   1/1  Running
                                            chai-green-7bd9c65c57-x2xp8   1/1  Running
 ```
-(`chai-…-smoke   Completed` lines are the `helm test` runs: leave them.) Only 2 Pods per colour? Production is still on the old size: the **next release** makes it 3. **Which colour is live is NOT decided by this list:** the signboard (A3) tells you.
+(`chai-…-smoke   Completed` lines are the `helm test` runs: leave them.) Only 2 Pods per colour? Your repo still has the old production size: do **Step 0** below (it is one edit in `~/chai-stall`, and it is a release you can watch). **Which colour is live is NOT decided by this list:** the signboard (A3) tells you.
 
 **A2. Which version does each stall run?**
 ```bash
