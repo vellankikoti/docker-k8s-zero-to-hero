@@ -3,6 +3,8 @@
 > ⏱ about 3 hours (each stage stands alone: stop and resume any time) · 🟡→🔴 · Needs: any cluster from the Kubernetes labs and `kubectl`. Stages 7 and 8 also need `helm` and Docker.
 > **You write the Terraform. You type the real `terraform` commands.** No wrapper script does it for you. By the end you will have built, changed, broken, repaired, refactored, adopted and destroyed real infrastructure, from files **you** wrote.
 
+> 🎤 **Teaching this?** Use the [speaker notes](docs/speaker-notes.md): timings, what to say, questions to ask, an answer bank and a printable cheat sheet.
+
 ## 🎯 What you will be able to do, and say in an interview
 | Stage | You will… | So you can say |
 |---|---|---|
